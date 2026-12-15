@@ -1,0 +1,27 @@
+/* Animação de entrada */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Responsivo */
+@media (max-width: 960px) {
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .hero__grid, .split { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 900px) {
+  .nav__toggle { display: block; }
+  .nav__menu { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--ink); border-bottom: 1px solid var(--line); padding: 8px 24px 20px; display: none; }
+  .nav__menu.is-open { display: flex; }
+  .nav__menu a { padding: 12px 0; width: 100%; font-size: 1.05rem; }
+  .nav__menu .btn { width: auto; margin-top: 8px; padding: 10px 22px; }
+}
+@media (max-width: 640px) {
+  .sec { padding: 72px 0; }
+  .grid--2, .grid--4 { grid-template-columns: 1fr; }
+  .hero { padding: 64px 0 80px; }
+  .card--row { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
